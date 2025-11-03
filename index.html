@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Counter Components Demo</title>
+   <script src="counter-display.js" defer></script>
+   <script src="counter-controls.js" defer></script>
+  <style>
+    nama-nim {
+    position: absolute;
+      top: 10px;
+      left: 10px;
+    }
+  </style>
+</head>
+<body style="font-family:sans-serif; display:flex; flex-direction:column; gap:10px; align-items:center; margin-top:30px;">
+
+    <h3>Komponen 1</h3>
+  <!-- Komponen 1 -->
+  <counter-display id="display" title="Lorem Ipsum Title" value="99"></counter-display>
+
+  <h3>Komponen 2</h3>
+  <!-- Komponen 2 -->
+  <counter-controls id="controls"></counter-controls>
+
+  <script>
+    const display = document.getElementById('display');
+    const controls = document.getElementById('controls');
+    controls.addEventListener('count-change', e => {
+      display.count += e.detail.delta;
+    });
+  </script>
+
+    <h3>Combined Component</h3>
+  <!-- Combined -->
+  <script src="combined-counter.js"></script>
+  <combined-counter title="Lorem Ipsum Title" value="99"></combined-counter>
+
+  <script src="counter-display-b.js" defer></script>
+  <script src="counter-controls-b.js" defer></script>
+  
+   <h3>Varian B Components</h3>
+  <!-- Varian B -->
+   <counter-display-b id="displayB" title="Varian B Counter" value="10"></counter-display-b>
+   <counter-controls-b target="displayB"></counter-controls-b>
+   
+    <!-- Nama-NIM -->
+   <script src="nama-nim.js" defer></script>
+   <nama-nim nama="Adzrha Auryn Alius" nim="24/533582/PA/22594"></nama-nim>
+
+</body>
+</html>
